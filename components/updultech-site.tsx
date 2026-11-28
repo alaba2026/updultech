@@ -1,16 +1,14 @@
 import Image from 'next/image'
+import { MobileNavigation } from '@/components/mobile-navigation'
 import {
   ArrowDown,
   ArrowRight,
   ArrowUpRight,
   BarChart3,
   Code2,
-  Compass,
-  Lightbulb,
   Megaphone,
   Monitor,
   Palette,
-  ShieldCheck,
   Sparkles,
 } from 'lucide-react'
 
@@ -57,50 +55,58 @@ const services = [
   },
 ]
 
-const principles = [
-  {
-    icon: Lightbulb,
-    title: 'Creative by nature',
-    text: 'We look for fresh, practical ideas that make your brand easier to remember.',
-  },
-  {
-    icon: ShieldCheck,
-    title: 'Built on trust',
-    text: 'Clear communication, dependable delivery, and care in every detail.',
-  },
-  {
-    icon: Compass,
-    title: 'Focused on your growth',
-    text: 'Solutions shaped around your goals today, with room to grow tomorrow.',
-  },
+const projectSteps = [
+  { number: '01', title: 'Tell us what you need', text: 'Share your idea, challenge, or goal. You do not need a finished brief to get started.' },
+  { number: '02', title: 'Find the right solution', text: 'We talk through your needs and agree on a clear scope before work begins.' },
+  { number: '03', title: 'Make it happen', text: 'We work together to deliver your solution and plan the next steps.' },
+]
+
+const clientTypes = [
+  'Small businesses & startups',
+  'Schools & institutions',
+  'NGOs & community organisations',
+  'Individuals & creative professionals',
+]
+
+const faqs = [
+  { question: 'I am not sure which service I need. Can you help?', answer: 'Absolutely. Tell us what you are trying to achieve and we can talk through the options together.' },
+  { question: 'Can I combine more than one service?', answer: 'Yes. The services are designed to work together, and we can shape a scope around your priorities.' },
+  { question: 'How do we get started?', answer: 'Send us a short email about your idea or challenge. We will follow up to understand what you need and discuss a suitable next step.' },
+  { question: 'Do you work with organisations as well as businesses?', answer: 'Yes. UpdulTech is set up to support businesses, startups, schools, NGOs, institutions, groups, and individuals.' },
 ]
 
 export function UpdultechSite() {
   return (
     <main>
+      <a className="skip-link" href="#main-content">Skip to main content</a>
       <header className="site-header">
         <a className="brand" href="#home" aria-label="UpdulTech home">
           <span className="brand-mark" aria-hidden="true"><span /></span>
           <span className="brand-name">updul<span>tech</span><small>INCORPORATIONS</small></span>
         </a>
         <nav className="main-nav" aria-label="Main navigation">
-          <a href="#services">What we do</a>
-          <a href="#about">Why UpdulTech</a>
-          <a href="#approach">Our approach</a>
+          <a href="#services">Services</a>
+          <a href="#process">How we work</a>
+          <a href="#clients">Who we help</a>
+          <a href="#faqs">FAQs</a>
         </nav>
-        <a className="header-cta" href="mailto:hello@updultech.com">Let&apos;s talk <ArrowUpRight size={16} /></a>
+        <div className="header-actions">
+          <a className="header-cta" href="mailto:hello@updultech.com?subject=Project%20enquiry">Let&apos;s talk <ArrowUpRight size={16} /></a>
+          <MobileNavigation />
+        </div>
       </header>
 
       <section className="hero" id="home">
         <div className="hero-grid" aria-hidden="true" />
         <div className="hero-content">
           <div className="eyebrow hero-eyebrow"><span className="status-dot" /> DIGITAL, CREATIVE &amp; BUILT FOR GROWTH</div>
-          <h1>Make your next<br />move <span>matter.</span></h1>
-          <p className="hero-copy">We bring technology and creativity together to help ambitious businesses move forward.</p>
+          <h1>Digital ideas,<br />made <span>useful.</span></h1>
+          <p className="hero-copy">Web, design, marketing, and IT solutions that help your organisation move forward.</p>
           <div className="hero-actions">
-            <a className="button button-lime" href="mailto:hello@updultech.com">Start a conversation <ArrowUpRight size={17} /></a>
-            <a className="text-link" href="#services">Explore what we do <ArrowDown size={15} /></a>
+            <a className="button button-lime" href="mailto:hello@updultech.com?subject=Project%20enquiry">Tell us what you need <ArrowUpRight size={17} /></a>
+            <a className="text-link" href="#services">Find a service <ArrowDown size={15} /></a>
           </div>
+          <p className="hero-trust-line">One partner for the next step in your growth.</p>
         </div>
         <div className="hero-media">
           <Image
@@ -118,13 +124,13 @@ export function UpdultechSite() {
         <div className="hero-bottom"><span>INDEPENDENT THINKING. CONNECTED SOLUTIONS.</span><span>SCROLL TO EXPLORE <ArrowDown size={13} /></span></div>
       </section>
 
-      <section className="intro section-wrap" id="about">
+      <section className="intro section-wrap" id="main-content" tabIndex={-1}>
         <div className="section-kicker"><span>01</span><span className="kicker-line" /> A BETTER WAY FORWARD</div>
         <div className="intro-grid">
           <h2>Good ideas deserve<br />great <em>execution.</em></h2>
           <div className="intro-copy">
-            <p>Growing a business in a digital world can feel like a lot to figure out. Your brand, your website, your marketing, your data — it all needs to work together.</p>
-            <p>UpdulTech brings those pieces under one roof, so you can focus on what you do best while we help you build what comes next.</p>
+            <p>Growing in a digital world can mean juggling your website, brand, marketing, data, and technology all at once.</p>
+            <p>UpdulTech brings those services together and shapes the work around what your business or organisation needs next.</p>
             <a className="inline-link" href="#services">Meet your digital partner <ArrowRight size={16} /></a>
           </div>
         </div>
@@ -145,46 +151,60 @@ export function UpdultechSite() {
       <section className="services-section" id="services">
         <div className="section-wrap">
           <div className="section-kicker"><span>02</span><span className="kicker-line" /> WHAT WE BRING TO THE TABLE</div>
-          <div className="services-heading"><div><h2>Many skills.<br /><em>One direction.</em></h2></div><p>Connected services that help you show up, work smarter, and grow with confidence.</p></div>
-          <div className="service-list">
+          <div className="services-heading"><div><h2>What would you<br /><em>like to improve?</em></h2></div><p>Start with the area you need help with. We can also bring services together around one goal.</p></div>
+          <div className="service-card-grid">
             {services.map(({ number, icon: Icon, title, description, tags }) => (
-              <article className="service-row" key={number}>
-                <span className="service-number">{number}</span>
-                <span className="service-icon"><Icon size={21} strokeWidth={1.6} /></span>
-                <div className="service-main"><h3>{title}</h3><p>{description}</p></div>
+              <article className="service-card" key={number}>
+                <div className="service-card-top"><span>{number}</span><span className="service-icon"><Icon size={21} strokeWidth={1.6} /></span></div>
+                <h3>{title}</h3>
+                <p>{description}</p>
                 <div className="service-tags">{tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
-                <ArrowUpRight className="service-arrow" size={19} />
+                <a className="service-card-link" href={`mailto:hello@updultech.com?subject=${encodeURIComponent(`Enquiry about ${title}`)}`} aria-label={`Ask about ${title}`}>Ask about this service <ArrowUpRight size={15} /></a>
               </article>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="approach-section section-wrap" id="approach">
-        <div className="section-kicker"><span>03</span><span className="kicker-line" /> WHAT MAKES US DIFFERENT</div>
-        <div className="approach-heading"><h2>Technology with<br /><em>a human touch.</em></h2><p>We believe great digital work starts with listening — and ends with a solution that makes a real difference to your day-to-day.</p></div>
-        <div className="principle-grid">
-          {principles.map(({ icon: Icon, title, text }, index) => (
-            <article className="principle-card" key={title}>
-              <div className="principle-top"><span>0{index + 1}</span><Icon size={21} strokeWidth={1.6} /></div>
+      <section className="approach-section section-wrap" id="process">
+        <div className="section-kicker"><span>03</span><span className="kicker-line" /> A CLEAR WAY TO GET STARTED</div>
+        <div className="approach-heading"><h2>From first idea<br /><em>to next step.</em></h2><p>No jargon or complicated process. We start by understanding your goal, then agree on the right work together.</p></div>
+        <div className="process-grid">
+          {projectSteps.map(({ number, title, text }) => (
+            <article className="process-card" key={number}>
+              <span className="process-number">{number}</span>
               <h3>{title}</h3><p>{text}</p>
             </article>
           ))}
         </div>
       </section>
 
+      <section className="client-section" id="clients">
+        <div className="section-wrap client-layout">
+          <div><div className="section-kicker"><span>04</span><span className="kicker-line" /> WHO WE WORK WITH</div><h2>Built around<br /><em>your context.</em></h2><p className="client-intro">Different organisations have different needs. We adapt the solution to your goals, people, and stage of growth.</p></div>
+          <ul className="client-list">{clientTypes.map((client, index) => <li key={client}><span>0{index + 1}</span>{client}<ArrowUpRight size={16} /></li>)}</ul>
+        </div>
+      </section>
+
+      <section className="faq-section section-wrap" id="faqs">
+        <div className="section-kicker"><span>05</span><span className="kicker-line" /> GOOD TO KNOW</div>
+        <div className="faq-layout"><div><h2>A few things<br /><em>you might ask.</em></h2><p>Still have a question? <a href="mailto:hello@updultech.com">Send us a note <ArrowUpRight size={14} /></a></p></div>
+          <div className="faq-list">{faqs.map(({ question, answer }) => <details className="faq-item" key={question}><summary>{question}<span aria-hidden="true">+</span></summary><p>{answer}</p></details>)}</div>
+        </div>
+      </section>
+
       <section className="contact-section">
         <div className="contact-decoration" aria-hidden="true"><span /><span /><span /></div>
         <div className="contact-inner">
-          <div className="section-kicker"><span>04</span><span className="kicker-line" /> YOUR NEXT CHAPTER STARTS HERE</div>
-          <div className="contact-grid"><h2>Let&apos;s build<br />something <em>good.</em></h2><div className="contact-copy"><p>Have a project in mind, or just want to explore what&apos;s possible? We&apos;d love to hear from you.</p><a className="button button-dark" href="mailto:hello@updultech.com">Tell us what you&apos;re thinking <ArrowUpRight size={17} /></a></div></div>
-          <div className="contact-email"><span>DROP US A NOTE</span><a href="mailto:hello@updultech.com">hello@updultech.com</a></div>
+          <div className="section-kicker"><span>06</span><span className="kicker-line" /> READY WHEN YOU ARE</div>
+          <div className="contact-grid"><h2>Not sure<br />where to <em>start?</em></h2><div className="contact-copy"><p>Tell us what you are trying to achieve. We&apos;ll help you work out the right next step, with no finished brief needed.</p><a className="button button-dark" href="mailto:hello@updultech.com?subject=Let%27s%20talk%20about%20my%20project">Talk through your idea <ArrowUpRight size={17} /></a></div></div>
+          <div className="contact-email"><span>EMAIL THE TEAM</span><a href="mailto:hello@updultech.com">hello@updultech.com</a><span className="contact-response-note">A good first step is a few lines about your goal.</span></div>
         </div>
       </section>
 
       <footer className="site-footer">
         <a className="brand footer-brand" href="#home" aria-label="UpdulTech home"><span className="brand-mark" aria-hidden="true"><span /></span><span className="brand-name">updul<span>tech</span><small>INCORPORATIONS</small></span></a>
-        <p>Technology. Creativity. Growth.</p>
+        <nav className="footer-nav" aria-label="Footer navigation"><a href="#services">Services</a><a href="#process">How we work</a><a href="#faqs">FAQs</a><a href="mailto:hello@updultech.com">Contact</a></nav>
         <span className="copyright">© {new Date().getFullYear()} UpdulTech Incorporations</span>
       </footer>
     </main>
