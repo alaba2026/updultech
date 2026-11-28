@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import {
   ArrowDown,
   ArrowRight,
@@ -92,8 +93,6 @@ export function UpdultechSite() {
 
       <section className="hero" id="home">
         <div className="hero-grid" aria-hidden="true" />
-        <div className="hero-orbit orbit-one" aria-hidden="true" />
-        <div className="hero-orbit orbit-two" aria-hidden="true" />
         <div className="hero-content">
           <div className="eyebrow hero-eyebrow"><span className="status-dot" /> DIGITAL, CREATIVE &amp; BUILT FOR GROWTH</div>
           <h1>Make your next<br />move <span>matter.</span></h1>
@@ -103,10 +102,18 @@ export function UpdultechSite() {
             <a className="text-link" href="#services">Explore what we do <ArrowDown size={15} /></a>
           </div>
         </div>
-        <div className="hero-aside" aria-hidden="true">
-          <div className="orbit-label label-top">IDEAS, MADE REAL <span>↗</span></div>
-          <div className="orbit-center"><span className="orbit-glyph">U<span>.</span></span><span className="orbit-center-caption">TECHNOLOGY<br />× CREATIVITY</span></div>
-          <div className="orbit-label label-bottom"><span>01 — 05</span> YOUR DIGITAL PARTNER</div>
+        <div className="hero-media">
+          <Image
+            src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1400&q=85"
+            alt="A small creative team sharing ideas around a laptop"
+            fill
+            priority
+            sizes="(max-width: 640px) 86vw, 35vw"
+            className="hero-photo"
+          />
+          <div className="hero-image-wash" aria-hidden="true" />
+          <span className="hero-photo-label"><span /> PEOPLE FIRST. POSSIBILITY ALWAYS.</span>
+          <span className="hero-photo-note">GOOD WORK<br />STARTS TOGETHER.</span>
         </div>
         <div className="hero-bottom"><span>INDEPENDENT THINKING. CONNECTED SOLUTIONS.</span><span>SCROLL TO EXPLORE <ArrowDown size={13} /></span></div>
       </section>
@@ -120,6 +127,17 @@ export function UpdultechSite() {
             <p>UpdulTech brings those pieces under one roof, so you can focus on what you do best while we help you build what comes next.</p>
             <a className="inline-link" href="#services">Meet your digital partner <ArrowRight size={16} /></a>
           </div>
+        </div>
+        <div className="intro-photo">
+          <Image
+            src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=1500&q=85"
+            alt="A bright creative workspace set up for focused digital work"
+            fill
+            sizes="(max-width: 640px) 86vw, 78vw"
+            className="intro-photo-image"
+          />
+          <div className="intro-photo-shade" aria-hidden="true" />
+          <div className="intro-photo-caption"><span>IDEAS IN MOTION</span><span>FROM FIRST SKETCH TO WHAT&apos;S NEXT <ArrowUpRight size={15} /></span></div>
         </div>
         <div className="intro-note"><Sparkles size={17} /><span>TECHNOLOGY. CREATIVITY. GROWTH.</span><span className="note-rule" /><span>ONE PARTNER, MANY POSSIBILITIES.</span></div>
       </section>
